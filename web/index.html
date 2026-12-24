@@ -1,40 +1,68 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="lagoon">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><meta name="referrer" content="no-referrer">
+<title>Compare combined sewer overflows in Winnipeg and across Canada · CoolCode</title>
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<header><div class="wrap">
+<nav><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#outlets">Outfalls</a><a href="#federal">Across Canada</a><a href="#method">Sources</a></nav>
+<div class="title"><div><p class="eyebrow">Water / Combined sewers</p><h1>{{TITLE}}</h1>
+<p class="intro">How much of Winnipeg’s combined sewer overflow was rainwater? Pick a year to see the city’s estimates, then look up a local outfall or a Canadian wastewater system.</p>
+{{COMMITMENTS}}</div>
+<svg width="230" viewBox="0 0 215 138" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+<path d="M10 89q24-14 48 0t48 0 48 0 48 0M10 109q24-14 48 0t48 0 48 0 48 0M10 129q24-14 48 0t48 0 48 0 48 0"/>
+<path d="M43 48c-24-15 0-44 18-27 3-32 52-21 42 5 16-3 21 22 4 22Z" fill="#dbf7ff"/>
+<path d="m49 60-6 9m31-9-6 9m31-9-6 9"/>
+<path d="M148 8v24q0 21 21 21h40" stroke="#ffd396" stroke-width="29"/><path d="M148 8v24q0 21 21 21h40" stroke="#0a4664" stroke-width="15"/></svg></div>
+</div></header>
+<main class="wrap">
+<div class="row top"><label>Saved edition <select id="edition" disabled></select></label><span id="checked"></span></div>
+<p role="status" id="loading">Reading the annual reports…</p><noscript>Enable JavaScript for the explorer. Original reports appear below.</noscript>
+<div id="app" hidden>
+<section id="city">
+<div class="row"><h2>Winnipeg’s annual estimate</h2><label>Year <select id="year"></select></label></div>
+<div class="numbers" aria-live="polite">
+<div><b id="amount"></b><p id="units"></p></div>
+<div><b id="overflowEvents"></b><p>Overflow events</p></div>
+<div><b id="rain"></b><p>Precipitation at The Forks</p></div>
+</div>
+<div class="composition"><div><p>Rainfall runoff</p><b id="wat"></b></div><div><p>Wastewater</p><b id="sew"></b></div></div>
+<p id="summary"></p>
+<div class="buttons" role="group" aria-label="Measure to plot"><button id="volume">Volume</button><button id="events">Events</button><button id="precipitation">Precipitation</button></div>
+<p id="chartLabel"></p><div id="chart"></div>
+<p id="pending" hidden>The city has updated its charts. The last checked breakdown stays visible while the new figures await review.</p>
+<details><summary>Annual figures and rainfall events</summary><div id="exact"></div><button id="annualCSV">Download city figures</button></details>
+<p class="small">The city models overflow and applies an approximate 96% runoff and 4% wastewater split. A combined discharge still contains wastewater. One megalitre (ML) is a million litres.</p>
+</section>
+<section id="outlets">
+<p class="eyebrow">Winnipeg / Outlet records</p><h2>What happened at one outfall?</h2>
+<p>Choose a column from Winnipeg’s open data. Dates with entries can include unknown amounts. Separate pumped and gravity records may refer to the same location.</p>
+<div class="row"><label>Outfall <select id="outlet"></select></label><button id="localCSV">Download history</button></div>
+<div id="local"></div>
+<p class="small">A value of 1 m³ is the city’s code for an unknown amount. We exclude it from the sum and count it separately. Blank records show a dash. Dates with entries differ from the event count in the annual model. The portal and annual charts can also differ in coverage and volume.</p>
+</section>
+<section id="federal"><p class="eyebrow">Canada / Federal system reports</p><h2>Which overflow points discharged?</h2>
+<p>Find a system and compare how many combined sewer overflow points discharged at least once each year. One point can discharge many times. These figures count locations and tell us nothing about the litres released.</p>
+<div id="filters"><label>City, system, owner or ID<input type="search" id="q"></label><label>Province<select id="province"></select></label><label>Report year<select id="report"></select></label></div>
+<div id="examples" class="buttons"></div>
+<p class="small">Quebec reporting changed after 2017. A missing count stays unknown. Zero means the workbook explicitly lists zero. We show each source row separately because facility IDs and names can repeat or change.</p>
+<div class="row"><b id="hits" aria-live="polite"></b><button id="fedCSV">Download matches</button></div>
+<div id="results"></div><button id="more">Show more</button>
+</section>
+</div>
+<!-- common-use-links -->
+<section id="method"><p class="eyebrow">Sources and coverage</p><h2>What can these reports tell us?</h2>
+<p>This is an annual history. For recent local notices consult <a href="https://myutilityinfo.winnipeg.ca/">Winnipeg’s utility map</a>. For separate historical water sampling see <a href="https://coolcode.ca/beachsheet/">Beach Sheet</a>. These reports cannot establish whether swimming is safe.</p>
+<details open><summary>City of Winnipeg</summary>
+<p>The <a href="https://legacy.winnipeg.ca/waterandwaste/cso/annual.stm">annual summary</a> uses the city’s sewer model for each reporting year. The volume chart excludes treated wastewater. Rainfall events count at least five millimetres at a single gauge. Intensity, location and duration also affect overflow. Two locations were added in 2025, bringing the city’s reported count to 78.</p>
+<p>We transcribe the annual chart labels and cross-check headline figures. The separate <a href="https://data.winnipeg.ca/Water-and-Waste/Combined-Sewer-Overflow-Annual-Results/ng8w-yxut/about_data">outlet data</a> are model estimates partly validated by instruments. Outfall totals use the known volumes in the selected source column across discharge types. The sums are rounded to 0.001 m³.</p></details>
+<details open><summary>Environment and Climate Change Canada</summary>
+<p>The <a href="https://open.canada.ca/data/en/dataset/9e11e114-ef0d-4814-8d93-24af23716489">federal regulations dataset</a> covers reporting systems subject to its rules and equivalency agreements. Geographic exclusions and missing values limit comparisons. Winnipeg’s local split applies only to the city’s own model. The workbook and local report use different coverage, so their point counts may differ.</p></details>
+<p id="files"></p><p><a href="./overflows.json">Archive index and source checksums</a> · <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Independent analysis.</p>
+<p>Filtering and downloads stay in the browser. The CoolCode counter receives the tool ID. Source links open the publisher’s website.</p></section>
+<footer>{{ISSUE_LINK}} · <a href="{{SOURCE_URL}}">Source code</a> · By Jeffrey Dyer</footer>
+</main></body></html>

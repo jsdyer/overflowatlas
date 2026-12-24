@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "overflowatlas",
+  "title": "Overflow Atlas",
+  "description": "Explore Winnipeg’s combined sewer overflows, rainfall and estimated wastewater share. Look up individual systems in Canada’s federal reports.",
+  "category": "explorers",
+  "tags": [
+    "sewers",
+    "overflow",
+    "Winnipeg",
+    "rainfall",
+    "runoff",
+    "wastewater",
+    "environment",
+    "ECCC",
+    "combined sewers"
+  ],
+  "icon": "map-pin",
+  "url": "/overflowatlas/",
+  "source": "https://github.com/jsdyer/overflowatlas",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Winnipeg’s model estimates annual overflow volumes. Federal reports show how many combined sewer points discharged at each reporting system."
   }
 }

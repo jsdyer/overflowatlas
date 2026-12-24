@@ -72,7 +72,7 @@ def is_coolcode(tool):
             and tool["source"].rstrip("/") == f"https://github.com/jsdyer/{slug}")
 
 
-def render_page(page, tool, asset_prefix):
+def render_page(page, tool, asset_prefix, root=ROOT):
     page = page.replace("{{ASSET_PREFIX}}", asset_prefix)
     for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
         placeholder = "{{" + token + "}}"
@@ -93,7 +93,26 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool)
+    datasets = []
+    if slug == 'overflowatlas':
+        archive = json.loads((root / "web/overflows.json").read_text())
+        latest = archive["editions"][-1]
+        for key,title,creator,scope in [
+             ("annual","Winnipeg combined sewer overflow annual results","City of Winnipeg","Winnipeg"),
+             ("city","Combined sewer overflow outlet records","City of Winnipeg","Winnipeg"),
+             ("federal","Combined sewer overflow points","Environment and Climate Change Canada","Canada")]:
+            src=latest[key]
+            for version in archive["editions"]:
+                name=version[key]["file"]
+                if not re.fullmatch(r"history/[a-z]+-[0-9a-f]{20}\.json",name) or not (root/"web"/name).is_file():
+                    raise ValueError("Missing archive file")
+            rows=json.loads((root/"web"/src["file"]).read_text())["rows"]
+            first=min(r["year"] if key=="annual" else int(r[0][:4]) if key=="city" else r[2] for r in rows)
+            datasets.append({"@type":"Dataset","@id":src["url"]+"#dataset","url":src["url"],
+                             "name":title,"description":tool["data_info"]["detail"],
+                             "creator":{"@type":"Organization","name":creator},
+                             "temporalCoverage":f"{first}/{src['last']}","spatialCoverage":scope})
+    return add_search_metadata(page, tool, category='EducationalApplication', datasets=datasets)
 
 
 def build(root=ROOT):
@@ -115,7 +134,7 @@ def build(root=ROOT):
         if common and marker not in page:
             raise ValueError("Add the common-use-links marker to the main page")
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
-        index.write_text(render_page(page, tool, "./"), encoding="utf-8")
+        index.write_text(render_page(page, tool, "./", root), encoding="utf-8")
         for entry in common:
             directory = stage / entry["slug"]
             if directory.exists():

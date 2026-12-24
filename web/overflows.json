@@ -1,0 +1,40 @@
+{
+  "checked": "2026-12-24",
+  "editions": [
+    {
+      "observed": "2026-12-24",
+      "annual": {
+        "file": "history/annual-410441f50483dc8e01b2.json",
+        "url": "https://legacy.winnipeg.ca/waterandwaste/cso/annual.stm",
+        "last": 2025,
+        "count": 5,
+        "captured": "2026-12-24",
+        "sha256": "c844e22dd1ffa2c5c6fce6593b7ad553abffe32122ecaeb3960bae7d5757cac4"
+      },
+      "city": {
+        "file": "history/city-5d190f86804c63a8742c.json",
+        "url": "https://data.winnipeg.ca/resource/ng8w-yxut.csv?$limit=50000",
+        "last": 2025,
+        "count": 1500,
+        "captured": "2026-12-24",
+        "sha256": "5ee1e5d33e7cb4db119739c81deaa48d800b3db332d5b9d04671ba2651e23551"
+      },
+      "federal": {
+        "file": "history/federal-52b12b75032e28328982.json",
+        "url": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fplaninfrastruture%2Fwastewater-systems-effluent-regulations-reported-data%2FResaeu-Wser-unitaires-combined-points.xlsx",
+        "last": 2025,
+        "count": 7727,
+        "captured": "2026-12-24",
+        "sha256": "1a83d02971b02ef368d0b9acbbc6e91c6572c72895f6699193a4f551502a4c23"
+      }
+    }
+  ],
+  "review_needed": false,
+  "examples": [
+    "Winnipeg",
+    "Edmonton",
+    "Abercorn",
+    "Regina"
+  ],
+  "portal": "https://open.canada.ca/data/en/dataset/9e11e114-ef0d-4814-8d93-24af23716489"
+}

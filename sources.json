@@ -1,0 +1,19 @@
+{
+  "annual": "https://legacy.winnipeg.ca/waterandwaste/cso/annual.stm",
+  "charts": {
+    "https://legacy.winnipeg.ca/waterandwaste/images/sewage/cso_annual_events_2026.png": "e6155b94edfa45779598ef7dcca8b4b591f529ece78b55b3da7db7d702cb4899",
+    "https://legacy.winnipeg.ca/waterandwaste/images/sewage/forks_2026.png": "188ccfcdd2cb51a8b0eee6e9a7672bf91261d5b8a37f7a6d03f303464b518deb",
+    "https://legacy.winnipeg.ca/waterandwaste/images/sewage/cso_yearly_runoff_2026.png": "9fd5d8d39ff7e2ee4778f417ac2c429d6d02c9c5e4346377c01993ad15398c1f"
+  },
+  "city": "https://data.winnipeg.ca/resource/ng8w-yxut.csv?$limit=50000",
+  "federal": "https://open.canada.ca/data/en/dataset/9e11e114-ef0d-4814-8d93-24af23716489",
+  "workbook": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fplaninfrastruture%2Fwastewater-systems-effluent-regulations-reported-data%2FResaeu-Wser-unitaires-combined-points.xlsx",
+  "min_city_rows": 1000,
+  "min_federal_rows": 5000,
+  "search_examples": [
+    "Winnipeg",
+    "Edmonton",
+    "Abercorn",
+    "Regina"
+  ]
+}
