@@ -107,7 +107,7 @@ function setup(manifest,edition,annual,city,fed){
   $('files').replaceChildren('Selected edition saved '+edition.observed+'. ');
   for(const [key,label] of [['annual','Annual model'],['city','Outlet data'],['federal','Federal reports']]){
     const entry=edition[key];
-    $('files').append(el('br'),link(label,entry.url),' through '+entry.last+' · '+link('Saved JSON','./'+entry.file)+' · captured '+entry.captured);
+    $('files').append(el('br'),link(label,entry.url),' through '+entry.last+' · ',link('Saved JSON','./'+entry.file),' · captured '+entry.captured);
   }
   $('checked').textContent='Last source check '+manifest.checked;
 }

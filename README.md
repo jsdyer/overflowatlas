@@ -15,6 +15,8 @@ The annual view separates estimated rainwater runoff from wastewater. The outfal
 - [Environment and Climate Change Canada](https://open.canada.ca/data/en/dataset/9e11e114-ef0d-4814-8d93-24af23716489) publishes the combined-points workbook. Each row reports the number of points discharging against the system total. The reporting population changes. Quebec’s reporting arrangements changed after 2017. Missing discharge counts remain unknown even when total points are known. IDs can be absent or shared. Row numbers trace the source. No federal volumes or citywide totals are inferred.
 - Adapted from City of Winnipeg and Government of Canada open data. [Federal licence](https://open.canada.ca/en/open-government-licence-canada). Searches and CSV generation stay in this tab. The counter receives the tool ID. Publisher links leave the site. The local font licence is in web/body-OFL.txt.
 
+Under Sources and coverage, each Saved JSON link opens the archived input for the selected edition. The source links beside them open the original publishers.
+
 ## Expand or customize
 
 1. Add any search example such as `"Halifax"` to search_examples in sources.json. The first entry sets the starting query. Any location, system or ID can be typed. Outlet and province options come from the selected edition. Review minimum row checks and source URLs when schemas change.

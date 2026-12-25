@@ -27,16 +27,22 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                import os
+                browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.set_default_timeout(5000)
                 base = f"http://127.0.0.1:{server.server_port}/example-tool/"
-                for width in (1280,390,320,768,900):
+                for width in (1280,390,360,320,768,900):
                     page.set_viewport_size({"width":width, "height":1000})
                     page.goto(base)
                     page.wait_for_selector("#app")
+                    links = page.locator('#files a[href^="./history/"]')
+                    assert links.count() == 3
+                    assert all(text == "Saved JSON" for text in links.all_text_contents())
+                    assert all((ROOT / "dist" / link.get_attribute("href")).is_file() for link in links.all())
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),width
                     page.select_option("#year","2025")
                     assert "8.82 billion" in page.locator("#amount").inner_text()
                     assert "353 ML" in page.locator("#sew").inner_text()
